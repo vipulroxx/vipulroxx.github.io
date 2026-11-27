@@ -33,7 +33,7 @@ const projectsData: Project[] = [
     description: "Developed a web application for farmers to grow and sell their products...",
     dialogContent: "The application allows farmers to grow, remediate, register, list, and trade their products for sale in the market. Customers can browse the products and place orders directly through the platform.",
     githubLink: "https://github.com/vipulroxx/ameer-kisaan.git",
-    liveLink: "https://ameer-kisaan-da0ec.web.app",
+    liveLink: "https://ameer-kisaan.onrender.com",
   },
   {
     title: "Samadhaan",
