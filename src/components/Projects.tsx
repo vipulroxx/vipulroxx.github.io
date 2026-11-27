@@ -28,7 +28,7 @@ const projectsData: Project[] = [
     liveLink: "https://human-resource-managemen-32452.web.app",
   },
   {
-    title: "Ameer Kissan",
+    title: "Ameer Kisaan",
     subheader: "Jan, 2025",
     description: "Developed a web application for farmers to grow and sell their products...",
     dialogContent: "The application allows farmers to grow, remediate, register, list, and trade their products for sale in the market. Customers can browse the products and place orders directly through the platform.",
