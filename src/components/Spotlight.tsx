@@ -5,11 +5,14 @@ import Reveal from "./fx/Reveal";
 import SectionHeader from "./fx/SectionHeader";
 import TiltCard from "./fx/TiltCard";
 import channelBanner from "../static/img/spotlight/learn-with-vipul.webp";
-import kisaanPhoto from "../static/img/spotlight/ameer-kisaan.jpg";
+import kisaanHome from "../static/img/projects/ameer-kisaan.jpg";
+import samadhaanHome from "../static/img/projects/samadhaan.jpg";
 import kisaanLogo from "../static/img/spotlight/ameer-kisaan-logo.png";
 
 const KISAAN_URL = "https://ameer-kisaan.onrender.com";
 const KISAAN_FEATURES = ["🤖 Kisaan AI", "🌦️ Live weather", "🌱 Crop guides", "🐛 Pest help", "🏛️ Govt schemes"];
+
+const SAMADHAAN_URL = "https://samadhaansindri.42web.io";
 
 const CHANNEL_NAME = "Learn with Vipul";
 
@@ -48,8 +51,8 @@ export default function Spotlight({ youtubeUrl }: { youtubeUrl: string }) {
         <Reveal delay={youtubeUrl ? 120 : 0}>
           <a className="spot-link" href={KISAAN_URL} target="_blank" rel="noopener noreferrer">
             <TiltCard className="spot-card spot-kisaan" max={6}>
-              <div className="spot-media">
-                <img src={kisaanPhoto} alt="Farmer using a phone in a green field" loading="lazy" />
+              <div className="spot-media spot-shot">
+                <img src={kisaanHome} alt="Ameer Kisaan homepage" loading="lazy" />
               </div>
               <div className="spot-body">
                 <img className="spot-logo" src={kisaanLogo} alt="" />
@@ -61,6 +64,24 @@ export default function Spotlight({ youtubeUrl }: { youtubeUrl: string }) {
                     <span key={f}>{f}</span>
                   ))}
                 </div>
+                <span className="spot-cta">
+                  Open the app <ArrowOutwardIcon fontSize="small" />
+                </span>
+              </div>
+            </TiltCard>
+          </a>
+        </Reveal>
+
+        <Reveal className="spot-wide" delay={120}>
+          <a className="spot-link" href={SAMADHAAN_URL} target="_blank" rel="noopener noreferrer">
+            <TiltCard className="spot-card spot-samadhaan" max={6}>
+              <div className="spot-media spot-shot">
+                <img src={samadhaanHome} alt="Samadhaan homepage" loading="lazy" />
+              </div>
+              <div className="spot-body">
+                <span className="spot-label live-dot">Live app</span>
+                <h3>Samadhaan</h3>
+                <p>Every problem at home has a samadhaan. Residents report an issue with a photo and watch it get fixed.</p>
                 <span className="spot-cta">
                   Open the app <ArrowOutwardIcon fontSize="small" />
                 </span>

@@ -477,12 +477,18 @@ code, .mono { font-family: var(--font-mono); }
 .spot-card.tilt:hover { border-color: rgba(var(--glow), 0.85); box-shadow: 0 30px 90px -24px rgba(var(--glow), 0.85); }
 .spot-yt { --glow: 200, 16, 46; }
 .spot-kisaan { --glow: 21, 118, 58; }
+.spot-samadhaan { --glow: 168, 24, 92; }
+/* Always takes its own row, under Ameer Kisaan */
+.spot-wide { grid-column: 1 / -1; }
 
 .spot-media { position: relative; flex: none; height: 240px; overflow: hidden; }
 .spot-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .spot-card:hover .spot-media img { transform: scale(1.05); }
 .spot-yt .spot-media { background: #00352c; }
 .spot-yt .spot-media img { position: absolute; inset: 0; object-position: center; }
+/* Homepage screenshots keep their shape so the text in them is not cut off */
+.spot-shot { height: auto; aspect-ratio: 16 / 9; }
+.spot-shot img { object-position: 0 0; }
 .spot-body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 26px; }
 /* Beside a taller card, the banner grows instead of leaving a gap under the button */
 .spot-yt .spot-media { flex: 1 0 240px; }
@@ -503,7 +509,8 @@ code, .mono { font-family: var(--font-mono); }
 /* A widget with the row to itself lays out side by side */
 @container (min-width: 760px) {
   .spot-card { flex-direction: row; }
-  .spot-media { width: 52%; height: auto; min-height: 360px; }
+  .spot-media { width: 52%; height: auto; min-height: 360px; aspect-ratio: auto; }
+  .spot-shot { width: 56.5%; }
   .spot-body { justify-content: center; padding: 40px; }
   .spot-yt .spot-media { flex: none; }
   .spot-yt .spot-body { flex: 1; }
@@ -594,6 +601,7 @@ code, .mono { font-family: var(--font-mono); }
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
+.project-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 16px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--border-strong); }
 .project-card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; flex: 1; }
 .project-card .actions { display: flex; gap: 6px; margin-top: 18px; transform: translateZ(30px); }
 .live-dot {
