@@ -11,10 +11,14 @@ jobs:
   build_and_preview:
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
+    env:
+      HAS_FIREBASE_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AMEER_KISAAN_DA0EC != '' }}
     steps:
       - uses: actions/checkout@v4
       - run: npm ci && npm run build
+      # Without the key there is nowhere to publish a preview, so only the build is checked.
       - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: ${{ env.HAS_FIREBASE_KEY == 'true' }}
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_AMEER_KISAAN_DA0EC }}
