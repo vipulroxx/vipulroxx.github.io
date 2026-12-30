@@ -36,8 +36,8 @@ function AppRoutes() {
 
   return (
     <div className="app-shell">
-      <div className="bg-mesh" aria-hidden="true" />
-      <div className="bg-grid" aria-hidden="true" />
+      <div className="bg-mesh" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <i key={i} />)}</div>
+      <div className="bg-speed" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i key={i} />)}</div>
       <CursorGlow />
 
       <header className="nav-glass">
@@ -58,11 +58,12 @@ function AppRoutes() {
             maxWidth: '100%',
             // Sliding pill behind the active tab
             '& .MuiTabs-indicator': {
+              display: value === false ? 'none' : 'block',
               height: '100%',
               borderRadius: 999,
-              background: 'linear-gradient(120deg, rgba(34,211,238,.22), rgba(167,139,250,.22))',
-              border: '1px solid rgba(167,139,250,.45)',
-              boxShadow: '0 0 20px -4px rgba(167,139,250,.6)',
+              background: 'var(--gradient)',
+              border: '1px solid rgba(176,23,95,.35)',
+              boxShadow: '0 4px 18px -4px rgba(230,35,127,.6)',
               zIndex: 0,
             },
           }}
@@ -82,6 +83,7 @@ function AppRoutes() {
                 py: 0.75,
                 borderRadius: 999,
                 fontSize: 14,
+                opacity: 1,
                 color: value === i ? 'var(--text)' : 'var(--muted)',
                 transition: 'color .25s',
                 '&:hover': { color: 'var(--text)' },

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { isTest, prefersReducedMotion } from "./motion";
 
-const COLORS = ["34, 211, 238", "167, 139, 250", "244, 114, 182"];
+const COLORS = ["184, 116, 0", "230, 35, 127", "150, 20, 90"];
 
 interface P { x: number; y: number; vx: number; vy: number; r: number; c: string; }
 
@@ -32,8 +32,8 @@ export default function ParticleField() {
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: (Math.random() - 0.5) * 0.9,
         r: Math.random() * 1.6 + 0.6,
         c: COLORS[Math.floor(Math.random() * COLORS.length)],
       }));
@@ -53,7 +53,7 @@ export default function ParticleField() {
     const LINK = 130;
     const MOUSE = 180;
 
-    const draw = () => {
+    const draw = (now = 0) => {
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -81,12 +81,20 @@ export default function ParticleField() {
           const d2 = dx * dx + dy * dy;
           if (d2 < LINK * LINK) {
             const d = Math.sqrt(d2);
-            ctx.strokeStyle = `rgba(${p.c}, ${0.18 * (1 - d / LINK)})`;
+            ctx.strokeStyle = `rgba(${p.c}, ${0.4 * (1 - d / LINK)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
             ctx.stroke();
+            // Some links fire a quick signal from one node to the other
+            if (!reduced && (i + j) % 4 === 0) {
+              const t = (now / 650 + i * 0.37 + j * 0.61) % 1;
+              ctx.fillStyle = `rgba(${p.c}, ${0.9 * (1 - d / LINK)})`;
+              ctx.beginPath();
+              ctx.arc(p.x - dx * t, p.y - dy * t, 1.8, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
         }
 

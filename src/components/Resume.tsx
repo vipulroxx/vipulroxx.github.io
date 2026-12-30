@@ -70,7 +70,7 @@ export default function Resume() {
           sx: {
             maxWidth: 500,
             overflow: 'hidden',
-            backgroundImage: 'radial-gradient(circle at 50% -20%, rgba(167,139,250,.35), transparent 60%)',
+            backgroundImage: 'radial-gradient(circle at 50% -20%, rgba(255,111,171,.45), transparent 60%)',
             width: '90%'
           }
         }}
@@ -82,7 +82,7 @@ export default function Resume() {
             flexDirection: 'column',
             alignItems: 'center',
             gap: 3,
-            color: 'white',
+            color: 'var(--text)',
             position: 'relative'
           }}
         >
@@ -94,8 +94,8 @@ export default function Resume() {
               position: 'absolute',
               top: 8,
               right: 8,
-              color: 'white',
-              '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.2)' }
+              color: 'var(--text)',
+              '&:hover': { backgroundColor: 'var(--surface-hover)' }
             }}
           >
             <CloseIcon />
@@ -108,8 +108,8 @@ export default function Resume() {
               height: 80,
               borderRadius: '50%',
               background: 'var(--gradient)',
-              color: '#07070d',
-              boxShadow: '0 0 40px -6px rgba(167,139,250,.8)',
+              color: 'var(--text)',
+              boxShadow: '0 0 40px -6px rgba(230,35,127,.7)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -169,8 +169,8 @@ export default function Resume() {
             <IconButton
               onClick={handleCopyEmail}
               sx={{
-                color: 'white',
-                '&:hover': { backgroundColor: 'rgba(255, 255, 255, 0.2)' }
+                color: 'var(--text)',
+                '&:hover': { backgroundColor: 'var(--surface-hover)' }
               }}
               size="small"
             >
@@ -179,7 +179,7 @@ export default function Resume() {
           </Paper>
 
           {copied && (
-            <Typography variant="caption" sx={{ color: '#4ade80', fontWeight: 600 }}>
+            <Typography variant="caption" sx={{ color: '#15763a', fontWeight: 600 }}>
               ✓ Email copied to clipboard!
             </Typography>
           )}

@@ -23,9 +23,10 @@ const photos = Object.keys(modules)
 
 const navBtn = {
   position: "absolute" as const,
-  backgroundColor: "rgba(255,255,255,0.06)",
-  border: "1px solid var(--border-strong)",
-  "&:hover": { backgroundColor: "rgba(34,211,238,0.15)", borderColor: "var(--cyan)" },
+  color: "#fff",
+  backgroundColor: "rgba(255,255,255,0.12)",
+  border: "1px solid rgba(255,255,255,0.35)",
+  "&:hover": { backgroundColor: "rgba(255,111,171,0.35)", borderColor: "#ffc933" },
 };
 
 function PhotoGallery() {

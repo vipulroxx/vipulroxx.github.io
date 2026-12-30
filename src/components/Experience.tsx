@@ -526,7 +526,7 @@ KEY ACHIEVEMENTS:
         {experiences.map((exp, index) => (
           <Reveal key={index} delay={Math.min(index, 4) * 60} className="timeline-item">
           <Card
-            sx={{ transition: 'transform .3s, border-color .3s', '&:hover': { transform: 'translateX(6px)', borderColor: 'rgba(34,211,238,.4)' } }}
+            sx={{ transition: 'transform .3s, border-color .3s', '&:hover': { transform: 'translateX(6px)', borderColor: 'rgba(176,23,95,.45)' } }}
           >
             <CardContent>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'flex-start', paddingRight: '16px' }}>
@@ -534,7 +534,7 @@ KEY ACHIEVEMENTS:
                   <Typography variant="h6" sx={{ fontSize: { xs: '1.1rem', sm: '1.3rem' } }}>
                     {exp.title}
                   </Typography>
-                  <Typography variant="subtitle1" sx={{ fontSize: '0.9rem', color: 'var(--cyan)', fontFamily: 'var(--font-mono)' }}>
+                  <Typography variant="subtitle1" sx={{ fontSize: '0.9rem', color: 'var(--gold)', fontFamily: 'var(--font-mono)' }}>
                     {exp.subtitle}
                   </Typography>
                   {exp.description && (

@@ -7,12 +7,16 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import FacebookIcon from "@mui/icons-material/Facebook";
 import XIcon from "@mui/icons-material/X";
 import RedditIcon from "@mui/icons-material/Reddit";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 import EmailIcon from "@mui/icons-material/AlternateEmail";
 import WorkspacePremiumIcon from "@mui/icons-material/WorkspacePremium";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import ProfileImage from "../static/img/pics/vipul.png";
 import AthleteImage from "../static/img/pics/athelete.png";
+import AthleteTrackImage from "../static/img/pics/athlete-track.jpg";
+import AthleteStandsImage from "../static/img/pics/athlete-stands.jpg";
 import Resume from "./Resume";
+import Spotlight from "./Spotlight";
 import langchainLogo from "../static/icons/langchain-icon.jpeg";
 import batsLogo from "../static/icons/bats-icon.jpeg";
 import ParticleField from "./fx/ParticleField";
@@ -30,15 +34,27 @@ import PwCHumanCenteredDesign from "../static/img/badges/PwC Human Centered Desi
 
 const EMAIL = "vipulsharma936@gmail.com";
 
+// Channel URL, e.g. https://www.youtube.com/@handle. The YouTube widget and icon stay hidden while this is empty.
+const YOUTUBE_URL: string = "https://www.youtube.com/@vipulsharma4053";
+
 // Add a profile URL to make an icon clickable. Entries without an href show as plain icons.
 const SOCIALS: { label: string; href: string; icon: React.ReactNode }[] = [
   { label: "GitHub", href: "https://github.com/vipulroxx", icon: <GitHubIcon /> },
+  ...(YOUTUBE_URL ? [{ label: "YouTube", href: YOUTUBE_URL, icon: <YouTubeIcon /> }] : []),
   { label: "LinkedIn", href: "", icon: <LinkedInIcon /> },
   { label: "X", href: "", icon: <XIcon /> },
   { label: "Instagram", href: "", icon: <InstagramIcon /> },
   { label: "Facebook", href: "", icon: <FacebookIcon /> },
   { label: "Reddit", href: "", icon: <RedditIcon /> },
   { label: "Email", href: `mailto:${EMAIL}`, icon: <EmailIcon /> },
+];
+
+// Photos the hero avatar cycles through, with the tag shown beside each.
+const AVATAR_SLIDES = [
+  { src: ProfileImage, alt: "Vipul Sharma", mode: "engineer.mode" },
+  { src: AthleteImage, alt: "Vipul Sharma competing", mode: "athlete.mode" },
+  { src: AthleteTrackImage, alt: "Vipul Sharma on the running track", mode: "athlete.mode" },
+  { src: AthleteStandsImage, alt: "Vipul Sharma crouching on the stadium steps", mode: "athlete.mode" },
 ];
 
 const ROLES = [
@@ -124,12 +140,12 @@ function Marquee({ items, reverse = false }: { items: typeof TECH; reverse?: boo
 }
 
 const Home = () => {
-  const [showAthlete, setShowAthlete] = useState(false);
+  const [slide, setSlide] = useState(0);
   const navigate = useNavigate();
   const typed = useTypewriter(ROLES);
 
   useEffect(() => {
-    const interval = setInterval(() => setShowAthlete((v) => !v), 3500);
+    const interval = setInterval(() => setSlide((i) => (i + 1) % AVATAR_SLIDES.length), 3500);
     return () => clearInterval(interval);
   }, []);
 
@@ -157,7 +173,7 @@ const Home = () => {
             </Reveal>
             <Reveal delay={240}>
               <div className="hero-chips">
-                <Chip label="Full Stack GenAI @ ITC Infotech" variant="outlined" />
+                <Chip label="Full Stack GenAI @ Tata Asset Management" variant="outlined" />
                 <Chip label="Commercial Asset Tech @ PwC" variant="outlined" />
                 <Chip label="Athlete @ AFI | WWRC 2025" variant="outlined" />
               </div>
@@ -210,10 +226,11 @@ const Home = () => {
               <div className="avatar-ring blur" />
               <div className="avatar-ring" />
               <div className="avatar-img">
-                <img src={ProfileImage} alt="Vipul Sharma" className={showAthlete ? "hidden" : ""} />
-                <img src={AthleteImage} alt="Vipul Sharma competing" className={showAthlete ? "" : "hidden"} />
+                {AVATAR_SLIDES.map((s, i) => (
+                  <img key={s.alt} src={s.src} alt={s.alt} className={i === slide ? "" : "hidden"} />
+                ))}
               </div>
-              <span className="avatar-tag t1">⚡ {showAthlete ? "athlete.mode" : "engineer.mode"}</span>
+              <span className="avatar-tag t1">⚡ {AVATAR_SLIDES[slide].mode}</span>
               <span className="avatar-tag t2">🇮🇳 India</span>
             </div>
           </Reveal>
@@ -222,10 +239,13 @@ const Home = () => {
       </section>
 
       <div className="page" style={{ paddingTop: 0 }}>
+        {/* ---------- Spotlight ---------- */}
+        <Spotlight youtubeUrl={YOUTUBE_URL} />
+
         {/* ---------- Tech ---------- */}
         <section className="home-section">
           <SectionHeader
-            kicker="01 / Stack"
+            kicker="02 / Stack"
             title="Technologies"
             sub="The languages, frameworks and clouds I reach for, from LLM agents to Kubernetes."
           />
@@ -239,7 +259,7 @@ const Home = () => {
 
         {/* ---------- Badges ---------- */}
         <section className="home-section">
-          <SectionHeader kicker="02 / Credentials" title="Badges" sub="Certified on AWS, accredited at PwC." />
+          <SectionHeader kicker="03 / Credentials" title="Badges" sub="Certified on AWS, accredited at PwC." />
           <div className="badge-grid">
             {BADGES.map((b, i) => (
               <Reveal key={b.alt} delay={i * 70}>
@@ -255,7 +275,7 @@ const Home = () => {
         {/* ---------- CTA ---------- */}
         <Reveal>
           <section className="glass cta">
-            <span className="kicker">03 / Contact</span>
+            <span className="kicker">04 / Contact</span>
             <h2>
               Let's build something <span className="gradient-text">fast.</span>
             </h2>

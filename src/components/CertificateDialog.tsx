@@ -175,7 +175,7 @@ export default function CertificateDialog({
                     justifyContent: "flex-end",
                     padding: "8px",
                     borderTop: "1px solid var(--border)",
-                    backgroundColor: "rgba(255,255,255,0.02)",
+                    backgroundColor: "var(--surface-hover)",
                   }}
                 >
                   <Tooltip title="Download">
