@@ -2,12 +2,16 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Dialog, IconButton, Tooltip, TextField, InputAdornment, Button } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import GitHubIcon from "@mui/icons-material/GitHub";
-import LaunchIcon from "@mui/icons-material/Launch";
+import AppleIcon from "@mui/icons-material/Apple";
+import LanguageIcon from "@mui/icons-material/Language";
 import SearchIcon from "@mui/icons-material/Search";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import TiltCard from "./fx/TiltCard";
 import Reveal from "./fx/Reveal";
 import SectionHeader from "./fx/SectionHeader";
+import hrThumb from "../static/img/projects/hr-ai-app.jpg";
+import kisaanThumb from "../static/img/projects/ameer-kisaan.jpg";
+import samadhaanThumb from "../static/img/projects/samadhaan.jpg";
 
 interface Project {
   title: string;
@@ -16,7 +20,18 @@ interface Project {
   dialogContent: string;
   githubLink?: string;
   liveLink?: string | null;
+  /** Screenshot of the live site's homepage. */
+  thumbnail?: string;
+  /** Where the live project runs. Defaults to web only. */
+  platforms?: Platform[];
 }
+
+type Platform = "ios" | "web";
+
+const PLATFORMS = {
+  ios: { label: "Open on iPhone or iPad", Icon: AppleIcon },
+  web: { label: "Open on the web", Icon: LanguageIcon },
+};
 
 const projectsData: Project[] = [
   {
@@ -26,6 +41,7 @@ const projectsData: Project[] = [
     dialogContent: "The application allows users to manage human resources efficiently with AI-powered features. It includes functionalities for employee management, attendance tracking, and performance evaluation.",
     githubLink: "https://github.com/vipulroxx/hr-ai-app",
     liveLink: "https://human-resource-managemen-32452.web.app",
+    thumbnail: hrThumb,
   },
   {
     title: "Ameer Kisaan",
@@ -34,6 +50,8 @@ const projectsData: Project[] = [
     dialogContent: "The application allows farmers to grow, remediate, register, list, and trade their products for sale in the market. Customers can browse the products and place orders directly through the platform.",
     githubLink: "https://github.com/vipulroxx/ameer-kisaan.git",
     liveLink: "https://ameer-kisaan.onrender.com",
+    thumbnail: kisaanThumb,
+    platforms: ["ios", "web"],
   },
   {
     title: "Samadhaan",
@@ -41,7 +59,8 @@ const projectsData: Project[] = [
     description: "Build a concern logging application using PHP, HTML, CSS & JS...",
     dialogContent: "Concerns can be logged by a user living in a housing colony and an administrator can attend those concerns. Final system was used in Ambuja Cement Colony at Sindri, Jharkhand and can be visited on https://accsindrisamadhan.com.",
     githubLink: "https://github.com/vipulroxx/samadhaan.git",
-    liveLink: "http://samadhaansindri.42web.io/",
+    liveLink: "https://samadhaansindri.42web.io",
+    thumbnail: samadhaanThumb,
   },
   {
     title: "ITER Academics",
@@ -226,6 +245,9 @@ function Projects() {
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <span>{project.liveLink ? <span className="live-dot">live</span> : yearOf(project)}</span>
               </div>
+              {project.thumbnail && (
+                <img className="project-thumb" src={project.thumbnail} alt={`${project.title} homepage`} loading="lazy" />
+              )}
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <div className="actions">
@@ -236,13 +258,17 @@ function Projects() {
                     </IconButton>
                   </Tooltip>
                 )}
-                {project.liveLink && (
-                  <Tooltip title="View Live">
-                    <IconButton size="small" onClick={open(project.liveLink)} aria-label="Live site">
-                      <LaunchIcon fontSize="small" />
-                    </IconButton>
-                  </Tooltip>
-                )}
+                {project.liveLink &&
+                  (project.platforms ?? ["web"]).map((platform) => {
+                    const { label, Icon } = PLATFORMS[platform];
+                    return (
+                      <Tooltip key={platform} title={label}>
+                        <IconButton size="small" onClick={open(project.liveLink)} aria-label={label}>
+                          <Icon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    );
+                  })}
                 <span style={{ flex: 1 }} />
                 <span className="mono" style={{ fontSize: 12, color: "var(--muted)", alignSelf: "center" }}>
                   {project.subheader}
